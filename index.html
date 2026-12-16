@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlgoViz · 图解算法与高频面试题</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-menu" class="icon-btn mobile-only" type="button" aria-label="展开算法列表">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="11" width="4" height="7" rx="1.5" fill="currentColor" opacity="0.45"></rect>
+              <rect x="8" y="7" width="4" height="11" rx="1.5" fill="currentColor" opacity="0.72"></rect>
+              <rect x="14" y="2.5" width="4" height="15.5" rx="1.5" fill="currentColor"></rect>
+            </svg>
+          </span>
+          <span class="brand-title">AlgoViz</span>
+          <span class="brand-sub">图解算法</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-search" class="btn-search" type="button" title="快捷搜索 (⌘K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="btn-search-text">搜索算法...</span>
+          <kbd class="btn-search-kbd">⌘K</kbd>
+        </button>
+
+        <button id="btn-compare" class="btn-compare" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="9" y1="10" x2="9" y2="20"></line>
+          </svg>
+          <span>排序对比表</span>
+        </button>
+
+        <div class="theme-switch" role="group" aria-label="切换明暗主题">
+          <button id="btn-theme-light" class="theme-opt" data-theme-target="light" type="button" title="亮色模式" aria-label="亮色模式">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+          </button>
+          <button id="btn-theme-dark" class="theme-opt" data-theme-target="dark" type="button" title="暗色模式" aria-label="暗色模式">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- 左侧导航栏（6 大分类可折叠手风琴） -->
+      <aside id="sidebar" class="sidebar" aria-label="算法分类列表">
+        <div class="sidebar-header mobile-only">
+          <span>选择算法</span>
+          <button id="btn-close-menu" class="icon-btn" type="button" aria-label="关闭菜单">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav id="algo-nav" class="algo-nav"></nav>
+        <div class="sidebar-footer">
+          <div class="shortcut-hint">
+            <span><kbd>Space</kbd> 播放/暂停</span>
+            <span><kbd>←</kbd><kbd>→</kbd> 单步</span>
+          </div>
+        </div>
+      </aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- 主内容区 -->
+      <main class="main-content">
+        <div class="main-inner">
+          <!-- 0. 概念导览页（点击各分类「概念与思想」时展示） -->
+          <section id="concept-page" class="concept-page hidden"></section>
+
+          <!-- 1. 通俗讲解卡片 -->
+          <section id="explain-card" class="card explain-card"></section>
+
+          <!-- 2. 左右双栏工作台：左侧动态演示舞台 + 右侧三语言代码联动 -->
+          <div id="workspace-grid" class="workspace-grid">
+            <section class="card stage-card">
+              <!-- 实时解说栏 + 统计 -->
+              <div class="stage-top-group">
+                <div class="narration-bar">
+                  <div class="narration-left">
+                    <span id="action-badge" class="action-badge badge-info">准备</span>
+                    <span id="action-desc" class="action-desc">点击播放或单步查看算法执行过程</span>
+                  </div>
+                  <div id="stats-group" class="stats-group"></div>
+                </div>
+
+                <!-- 同步执行语句条（视线不离动画即刻看清当前代码句） -->
+                <div id="live-code-bar" class="live-code-bar">
+                  <span id="live-code-ln" class="live-code-ln">L1</span>
+                  <code id="live-code-text" class="live-code-text"></code>
+                </div>
+              </div>
+
+              <!-- 通用可视化画布区（自动按算法类型渲染 7 种专属视图） -->
+              <div id="visual-stage" class="visual-stage"></div>
+
+              <!-- 排序专属辅助视图（堆树 / 归并 / 计数 / 基数 / 希尔） -->
+              <div id="aux-stage" class="aux-stage hidden"></div>
+
+              <!-- 底部播放控制条 -->
+              <div class="player-bar">
+                <div class="player-buttons">
+                  <button id="btn-play" class="btn btn-primary" type="button">▶ 播放</button>
+                  <button id="btn-prev" class="btn btn-outline" type="button" title="上一步 (←)">◀ 上一步</button>
+                  <button id="btn-next" class="btn btn-outline" type="button" title="下一步 (→)">下一步 ▶</button>
+                  <button id="btn-reset" class="btn btn-ghost" type="button" title="回到第 1 步">↺ 重置</button>
+                </div>
+
+                <div class="progress-wrap">
+                  <div id="progress-markers" class="progress-markers" aria-label="关键帧断点"></div>
+                  <input id="progress-slider" type="range" min="0" max="0" value="0" aria-label="动画进度" />
+                </div>
+
+                <div class="speed-wrap">
+                  <label for="speed-slider">速度 <strong id="speed-label">1.0x</strong></label>
+                  <input id="speed-slider" type="range" min="1" max="5" step="1" value="3" />
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. 多语言代码联动高亮区（Java / Python / Go） -->
+            <section class="card code-card">
+              <div class="code-header">
+                <div class="lang-switch" role="tablist" aria-label="选择编程语言">
+                  <button class="lang-btn active" data-lang="java" role="tab" type="button">Java</button>
+                  <button class="lang-btn" data-lang="python" role="tab" type="button">Python</button>
+                  <button class="lang-btn" data-lang="go" role="tab" type="button">Go</button>
+                </div>
+                <button id="btn-copy" class="btn btn-sm btn-outline" type="button">复制代码</button>
+              </div>
+              <div id="code-container" class="code-container"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 九大排序对比总表弹窗 -->
+  <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="compare-title">九大排序算法对比</h2>
+          <p class="modal-subtitle">点击任意一行可直接跳转至该算法演示</p>
+        </div>
+        <button id="btn-close-modal" class="modal-close-btn" type="button" aria-label="关闭弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap">
+          <table id="compare-table" class="compare-table">
+            <thead>
+              <tr>
+                <th>排序算法</th>
+                <th>分类</th>
+                <th>平均</th>
+                <th>最坏</th>
+                <th>最好</th>
+                <th>空间</th>
+                <th>稳定性</th>
+                <th>核心特点与适用场景</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⌘K 快捷搜索弹窗 -->
+  <div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="快捷搜索算法">
+    <div class="modal-backdrop" id="search-backdrop"></div>
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" class="search-input" type="text" placeholder="输入算法名、题号或关键词（如：快排 / LC 322 / 背包 / KMP）..." autocomplete="off" />
+        <span id="search-progress" class="search-progress">已学 0/65</span>
+      </div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 跳转</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js?v=13"></script>
+</body>
+</html>
