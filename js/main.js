@@ -99,7 +99,7 @@ const SEARCH_ALIASES = {
 
 function loadSeenSet() {
   try {
-    const raw = JSON.parse(localStorage.getItem('algoviz-seen') || '[]');
+    const raw = JSON.parse(localStorage.getItem('easyalgo-seen') || '[]');
     return new Set(Array.isArray(raw) ? raw : []);
   } catch {
     return new Set();
@@ -108,7 +108,7 @@ function loadSeenSet() {
 
 function saveSeenSet(set) {
   try {
-    localStorage.setItem('algoviz-seen', JSON.stringify(Array.from(set)));
+    localStorage.setItem('easyalgo-seen', JSON.stringify(Array.from(set)));
   } catch {
     // 忽略隐私模式存储限制
   }
@@ -116,7 +116,7 @@ function saveSeenSet(set) {
 
 const state = {
   algoId: 'bubble',
-  lang: localStorage.getItem('algoviz-lang') || 'java',
+  lang: localStorage.getItem('easyalgo-lang') || 'java',
   expandedCats: new Set(['sort']),
   seen: loadSeenSet(),
   frames: [],
@@ -209,7 +209,7 @@ function getSeenAlgoCount() {
 
 // -------------------- 主题切换（默认浅色） --------------------
 function initTheme() {
-  const saved = localStorage.getItem('algoviz-theme');
+  const saved = localStorage.getItem('easyalgo-theme');
   applyTheme(saved === 'dark' ? 'dark' : 'light');
 }
 
@@ -220,13 +220,13 @@ function applyTheme(theme) {
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
   });
-  localStorage.setItem('algoviz-theme', theme);
+  localStorage.setItem('easyalgo-theme', theme);
 }
 
 // -------------------- 编程语言切换 --------------------
 function applyLang(lang) {
   state.lang = ['java', 'python', 'go'].includes(lang) ? lang : 'java';
-  localStorage.setItem('algoviz-lang', state.lang);
+  localStorage.setItem('easyalgo-lang', state.lang);
   els.langBtns.forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.lang === state.lang);
   });
